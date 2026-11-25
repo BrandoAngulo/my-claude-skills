@@ -28,6 +28,9 @@ esa auditoría + la corrección, usando un único helper de Python.
   dentro de esa franja. Si un bloque la cruza, se **divide en dos** (mañana
   hasta las 13:00, tarde desde las 14:00) conservando la misma duración total
   y la misma descripción en ambas mitades.
+- **Total del día: 8h exactas.** 7:30–17:00 menos el almuerzo da 8h30m, pero Brando
+  registra **8h** por día: el bloque de la tarde termina a las 16:30 (o se le resta
+  30m a otro bloque). Nunca registrar 8h30m.
 - **"Daily" (issue `IDR-98`):** siempre debe arrancar a las **7:30am**, sin
   excepción — es la convención que Brando usa para esa subtarea recurrente.
 - **Fin de semana:** no debe haber ningún registro en sábado/domingo. Si

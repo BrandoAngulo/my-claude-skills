@@ -23,6 +23,7 @@ Objetivo: que al terminar Brando tenga en `docs/hu-XXXX-plan/` todo lo necesario
    - `git fetch` en cada repo que toca la HU.
    - ¿La rama del sprint ya tiene las HU de las que depende? (`git log origin/<sprint>` y `git branch -r --contains <commit>`). Si no, decirlo en la sección 0 del análisis con las opciones de rama base.
    - Ramas de compañeros de las HU enlazadas (`git branch -r | grep <código>`): qué tocan y si van a chocar (por ejemplo, getters de Lombok, mismos métodos, mismos códigos de error).
+   - Si la HU necesita servicios de socket nuevos, proponer números libres revisando **todas** las ramas remotas del sprint, no solo la base (`listo-ecosystem` §7). Lo mismo para nombres de constantes de endpoints de la app.
 
 4. **Analizar contra el código real** (checklist de análisis completo)
    - Cada criterio (CF / CNEG) con el archivo:línea donde vive hoy, o «no existe».

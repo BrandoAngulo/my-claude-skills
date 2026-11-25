@@ -203,6 +203,21 @@ dart run build_runner build --delete-conflicting-outputs
 
 Verificar antes: ¿ya existe algo similar en `pubspec.yaml`?
 
+Si un cambio posterior deja la dependencia sin uso (p. ej. se reemplaza un WebView por
+`url_launcher`), quitarla del `pubspec.yaml` y borrar los archivos que solo la usaban.
+
+---
+
+## Traducciones (intl / `.arb`)
+
+- Cada clave nueva va en **todos** los `.arb` del proyecto y **traducida** a su idioma;
+  no copiar el texto en español a `en`/`pt`.
+- Regenerar tras editar: `dart run intl_utils:generate` (o `flutter gen-l10n`, según el
+  proyecto). Si `lib/generated` está en `.gitignore`, no se sube.
+- Texto visible siempre por `S()` / `AppLocalizations`, nunca literal en el widget.
+- Validar que los `.arb` siguen siendo JSON válido y sin claves repetidas después de
+  resolver un merge (los conflictos en `.arb` son los más comunes entre ramas paralelas).
+
 ---
 
 ## Conexión al backend local

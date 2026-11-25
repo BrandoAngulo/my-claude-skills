@@ -179,6 +179,17 @@ public record ProductCreateDTO(
 Exponer la entidad filtra campos internos, rompe el contrato al refactorizar y
 provoca `LazyInitializationException` en la serialización.
 
+### Lombok `@Builder`: nunca `instancia.builder()`
+`builder()` es **estático**: `usuario.builder().authorities(x).build()` no copia nada de
+`usuario`, crea un objeto nuevo con solo `authorities` (los demás campos en `null`,
+NPE más adelante). Para derivar de un objeto existente: `@Builder(toBuilder = true)` y
+`usuario.toBuilder()...`, o `Clase.builder().id(usuario.getId())...` copiando los campos.
+
+### Datos del usuario autenticado
+Tomarlos del principal (`@AuthenticationPrincipal`), no de un id en la ruta o el body:
+un `/usuarios/{id}` sin validar deja consultar a cualquiera. La respuesta lleva solo
+los campos necesarios (nunca clave, hash ni token).
+
 ---
 
 ## Trabajo en equipo — Gitflow + PR review

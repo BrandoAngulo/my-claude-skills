@@ -197,6 +197,18 @@ git rebase --abort                # o: git merge --abort
 - Nunca aceptar "ours"/"theirs" a ciegas — entender ambos cambios
 - Correr los tests después de resolver, antes de commitear
 - Ante dudas, preguntar al autor del código en conflicto
+- **Mismo nombre, distinto significado:** si las dos ramas agregan un símbolo con el mismo
+  nombre (constante, método, clave) pero con distinto valor o formato, "dejar ambos lados"
+  no compila o, peor, compila y apunta mal. Renombrar el propio y actualizar sus usos;
+  el del otro no se toca
+- **El commit del merge lleva todo lo que se tocó para resolverlo**, incluidos los archivos
+  sin conflicto que se editaron (renombres). Antes de `git commit`, `git status` no debe
+  mostrar ` M` de esos archivos
+- **Una sola persona trae la base a una rama compartida.** Si dos lo hacen por separado,
+  cada uno resuelve distinto y el segundo merge choca. Hacer `git pull` de la rama antes
+  de mergear la base, y avisar qué se renombró
+- Probar el merge en seco sin tocar el árbol: `git merge-tree --write-tree HEAD origin/<base>`
+  (código 1 = hay conflicto, con `--name-only` lista los archivos)
 
 ---
 
@@ -220,3 +232,7 @@ git commit --amend -m "nuevo mensaje"   # corregir el último commit (solo local
 - Mantener `.gitignore` actualizado antes del primer commit
 - Ramas de vida corta (días, no semanas); si se alarga, rebase frecuente con la base
 - Un cambio lógico por commit; revisar el propio diff antes del PR (`git diff origin/main`)
+- **Antes del PR, limpiar lo propio que quedó sin uso:** imports, constantes, valores de
+  enum, claves de traducción, métodos, archivos y dependencias que uno agregó en la rama y
+  dejó de usar por un cambio posterior. Solo lo de autoría propia
+  (`git log -S"<símbolo>" --format='%h %an'`); lo de otros se reporta, no se borra
